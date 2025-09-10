@@ -1,0 +1,226 @@
+.bowling-order {
+  padding: 2rem;
+  padding-top: 0rem;
+  padding-bottom: 0rem;
+  background-color: #0e0517;
+  color: white;
+  font-family: 'Lexend', sans-serif;
+}
+
+.bowling-order h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #ff66cc;
+  margin-bottom: 2rem;
+  font-family: 'Knewave', cursive;
+}
+
+/* === Menu Grid === */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  margin-bottom: 3rem;
+}
+
+.menu-item {
+  background: #1c102a;
+  padding: 1rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 12px rgba(0, 204, 255, 0.3);
+  transition: transform 0.2s ease;
+  will-change: transform;
+}
+
+.menu-item:hover {
+  transform: scale(1.05);
+}
+
+.menu-image {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.menu-name {
+  margin-top: 0.75rem;
+  font-size: 1.2rem;
+  color: #39ff14;
+}
+
+.menu-price {
+  color: #ffde59;
+  font-weight: bold;
+  margin: 0.25rem 0;
+  font-size: 1.1rem;
+}
+
+/* === Inputs & Buttons === */
+.quantity-input {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #0e0517;
+  color: #fff;
+  text-align: center;
+}
+
+.add-btn {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: #00ccff;
+  color: #0e0517;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 0 8px #00ccff;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background-color: #39ff14;
+  box-shadow: 0 0 10px #39ff14;
+}
+
+.add-btn:disabled,
+.add-btn[aria-disabled="true"] {
+  background: #3b3b3b;
+  color: #aaa;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* === Cart Section === */
+.cart-section {
+  background: #1a0e2a;
+  padding: 1rem;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+.cart-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.cart-section li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #333;
+}
+
+/* === Inputs / Checkout === */
+.lane-input {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 1rem;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background-color: #0e0517;
+  color: white;
+}
+
+.checkout-btn {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #00ccff;
+  color: #0e0517;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 10px #00ccff;
+  transition: 0.3s;
+}
+
+.checkout-btn:hover {
+  background-color: #39ff14;
+  box-shadow: 0 0 12px #39ff14;
+}
+
+/* === Header & Cart Bubble === */
+.order-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 1rem;
+  position: relative;
+}
+
+/* === Floating Cart Button === */
+.floating-cart-btn {
+  position: fixed;
+  bottom: 4rem;
+  right: 1.5rem;
+  background-color: #00ccff;
+  color: #0e0517;
+  padding: 0.75rem 1.25rem;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 0 10px #00ccff;
+  z-index: 1000;
+  transition: background-color 0.3s;
+}
+
+.floating-cart-btn:hover {
+  background-color: #39ff14;
+  box-shadow: 0 0 12px #39ff14;
+}
+
+/* === Toast Notification === */
+.cart-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  z-index: 999;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+  animation: fadeInOut 2s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
+
+/* === Mobile === */
+@media (max-width: 600px) {
+  .bowling-order {
+    padding: 2rem;
+    padding-top: 2rem;
+    padding-bottom: 0rem;
+    background-color: #0e0517;
+    color: white;
+    font-family: 'Lexend', sans-serif;
+  }
+  .bowling-order h1 {
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 0 1rem;
+  }
+  .cart-link-wrapper {
+    display: none;
+  }
+}

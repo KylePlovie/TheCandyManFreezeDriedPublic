@@ -1,0 +1,136 @@
+/* Page container centers the card and accounts for fixed top nav */
+.success-page {
+  min-height: calc(100vh - var(--top-nav-height));
+  padding-top: var(--top-nav-height);
+  padding-left: 1rem;
+  padding-right: 1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent; 
+}
+
+/* Card */
+.success-card {
+  width: 100%;
+  max-width: 560px;
+  background: #1c102a;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 0 24px rgba(0, 204, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+/* glow */
+.success-card::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(closest-side, rgba(57,255,20,0.15), transparent 70%);
+  filter: blur(20px);
+  opacity: 0.6;
+  pointer-events: none;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%      { transform: scale(1.05); opacity: 0.85; }
+}
+
+.success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 8px rgba(57,255,20,0.6));
+}
+
+.success-title {
+  margin: 0.25rem 0 0.25rem;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: #fff;
+  font-family: 'Knewave', cursive;
+}
+
+.success-subtitle {
+  margin: 0;
+  color: #d1d1d1;
+  font-family: 'Lexend', sans-serif;
+  font-size: 1rem;
+}
+
+/* Actions */
+.success-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  height: 42px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: 'Lexend', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.12s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-primary {
+  background: #39ff14;       
+  color: #0e0517;
+  box-shadow: 0 0 14px rgba(57,255,20,0.6);
+}
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(57,255,20,0.85);
+  outline: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #00ccff;
+  border: 1px solid rgba(0,204,255,0.5);
+  box-shadow: 0 0 12px rgba(0,204,255,0.2) inset;
+}
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  color: #39ff14;
+  border-color: rgba(57,255,20,0.65);
+  box-shadow: 0 0 14px rgba(57,255,20,0.3) inset;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .success-card::after { animation: none; }
+  .btn-primary, .btn-ghost { transition: none; }
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+  .success-card { padding: 1.5rem; }
+  .success-title { font-size: 1.6rem; }
+  .btn-primary, .btn-ghost {
+    min-width: 140px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+}
